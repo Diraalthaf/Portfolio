@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Andira Althaf Aryaga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(90deg, rgba(120,0,0,0.35) 1px, transparent 1px),
+        linear-gradient(rgba(120,0,0,0.35) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -2;
+    }
+
+    .grid-highlight {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(90deg, rgba(255,0,0,1) 1px, transparent 1px),
+        linear-gradient(rgba(255,0,0,1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      transition: filter 0.1s ease-out;
+    }
+
+    /* Header */
+    header nav a {
+      position: relative;
+      transition: color 0.3s;
+    }
+    header nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #f87171;
+      transition: width 0.3s ease;
+    }
+    header nav a:hover::after { width: 100%; }
+    header nav a.active { color: #f87171; }
+    header nav a.active::after {
+      width: 100%;
+      box-shadow: 0 0 6px #f87171, 0 0 12px #f87171;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .mobile-menu.open {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    /* ABOUT grid 3D */
+    .about-grid {
+      background: radial-gradient(circle at center, rgba(255,0,0,0.05) 0%, transparent 100%);
+      transform: perspective(1000px) rotateX(60deg);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+    .about-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(90deg, rgba(255,0,0,0.8) 1px, transparent 1px),
+        linear-gradient(rgba(255,0,0,0.8) 1px, transparent 1px);
+      background-size: 80px 80px;
+      animation: moveGrid 10s linear infinite;
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    }
+    @keyframes moveGrid {
+      from { transform: translateY(0); }
+      to { transform: translateY(80px); }
+    }
+
+    /* Floating text */
+    .floating-text {
+      position: absolute;
+      font-weight: bold;
+      animation: float 6s ease-in-out infinite;
+      display: inline-block;
+      cursor: default;
+      transition: transform 0.4s cubic-bezier(0.25, 1.5, 0.5, 1), text-shadow 0.3s ease;
+      will-change: transform;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Warna teks */
+    .floating-text.red { color: #f87171; }
+    .floating-text.blue { color: #38bdf8; }
+    .floating-text.gray { color: #e5e5e5; }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="grid-highlight" id="highlight"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-black/70">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-3">
+      <div class="text-red-400 font-bold text-lg">Portofolio</div>
+      <nav class="hidden md:block">
+        <ul class="flex space-x-8 text-gray-300 font-medium text-sm md:text-base">
+          <li><a href="Index.html" class="menu-link">HOME</a></li>
+          <li><a href="#about" class="menu-link active">ABOUT</a></li>
+          <li><a href="Projects.html" class="menu-link">PROJECTS</a></li>
+          <li><a href="Experiences.html" class="menu-link">EXPERIENCES</a></li>
+          <li><a href="Funfacts.html" class="menu-link">FUN FACTS</a></li>
+          <li><a href="Contact.html" class="menu-link">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button id="burger" class="md:hidden text-gray-300 focus:outline-none">☰</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu bg-black/90 md:hidden">
+      <ul class="flex flex-col space-y-4 px-6 py-4 text-gray-300 font-medium text-sm">
+        <li><a href="Index.html" class="menu-link">HOME</a></li>
+        <li><a href="#about" class="menu-link active">ABOUT</a></li>
+        <li><a href="Projects.html" class="menu-link">PROJECTS</a></li>
+        <li><a href="Experiences.html" class="menu-link">EXPERIENCES</a></li>
+        <li><a href="Funfacts.html" class="menu-link">FUN FACTS</a></li>
+        <li><a href="Contact.html" class="menu-link">CONTACT</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <main class="pt-28 pb-20 max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <!-- Left: floating grid -->
+      <div class="about-grid" id="aboutGrid">
+        <span class="floating-text gray" style="top:20%;left:10%;">Bootstrap</span>
+        <span class="floating-text red" style="top:40%;left:20%;">Laravel</span>
+        <span class="floating-text red" style="top:60%;left:15%;">React</span>
+        <span class="floating-text gray" style="top:30%;left:40%;">Figma</span>
+        <span class="floating-text blue" style="top:50%;left:50%;">JavaScript</span>
+        <span class="floating-text gray" style="top:70%;left:35%;">PHP</span>
+        <span class="floating-text red" style="top:20%;left:70%;">phpMyAdmin</span>
+        <span class="floating-text gray" style="top:65%;left:65%;">AdminLTE</span>
+        <span class="floating-text red" style="top:80%;left:45%;">Lua.</span>
+      </div>
+
+      <!-- Right: text -->
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold text-red-400 mb-6">Get to know me</h1>
+        <p class="text-gray-300 mb-4">
+          I started learning <span class="text-red-400">Laravel</span> and <span class="text-red-400">Bootstrap</span> since 2021 
+          and have built some applications with it. <a href="#" class="underline">Tracker</a> 
+          <a href="#" class="underline">youRnoteS</a> <a href="#" class="underline">MenITi</a> <a href="#" class="underline">To-Gather</a>
+        </p>
+        <p class="text-gray-300 mb-4">
+          I've recently been interested in building front-end web using <span class="text-red-400">Tailwind</span> and 
+          <span class="text-red-400">React</span>. <a href="#" class="underline">Tracker</a> <a href="#" class="underline">youRnoteS</a>
+        </p>
+        <p class="text-gray-300 mb-4">
+          I recently fell in love with <span class="text-red-400">Three.js</span>. I implemented Three.js as well as React 
+          and Tailwind on this portfolio based on what I've learned so far.
+        </p>
+        <p class="text-gray-300 mb-4">
+          I use <span class="text-gray-300">pgAdmin</span> and <span class="text-red-400">phpMyAdmin</span> for database management, 
+          I prefer pgAdmin for interface, familiarity, performance and scalability.
+        </p>
+        <p class="text-gray-300">
+          These are languages, frameworks, and tools that I'm familiar, confident, and have worked with.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Script -->
+  <script>
+    // Spotlight effect
+    const highlight = document.getElementById("highlight");
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let spotX = mouseX;
+    let spotY = mouseY;
+    let pulse = 0;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animate() {
+      spotX += (mouseX - spotX) * 0.35;
+      spotY += (mouseY - spotY) * 0.35;
+
+      pulse += 0.15;
+      const radius = 60 + Math.sin(pulse) * 6;
+      const glowIntensity = 8 + Math.sin(pulse) * 4; 
+      const strongGlow = 14 + Math.sin(pulse) * 8;
+
+      highlight.style.maskImage = `radial-gradient(circle at ${spotX}px ${spotY}px, white 0px, transparent ${radius}px)`;
+      highlight.style.webkitMaskImage = `radial-gradient(circle at ${spotX}px ${spotY}px, white 0px, transparent ${radius}px)`;
+      highlight.style.filter = `drop-shadow(0 0 ${glowIntensity}px rgba(255,0,0,0.9)) drop-shadow(0 0 ${strongGlow}px rgba(255,0,0,0.6))`;
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Mobile menu
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+    // Random floating delay
+    document.querySelectorAll(".floating-text").forEach(el => {
+      const delay = (Math.random() * 5).toFixed(2) + "s";
+      el.style.animationDelay = delay;
+    });
+
+    // Hover pop-up (per text only, with bounce + rotate)
+    document.querySelectorAll(".floating-text").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        el.style.transform = "translateY(-8px) scale(1.2) rotateX(8deg) rotateY(6deg)";
+        el.style.textShadow = "0 0 12px rgba(255,0,0,0.9)";
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "translateY(0) scale(1) rotateX(0) rotateY(0)";
+        el.style.textShadow = "";
+      });
+    });
+  </script>
+</body>
+</html>
